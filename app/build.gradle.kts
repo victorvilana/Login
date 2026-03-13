@@ -1,20 +1,23 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+
+    //Agregando Firebase
+    alias(libs.plugins.googleService)
+    alias(libs.plugins.crashlytics)
+    alias(libs.plugins.kotlin.android)
+
+
 }
 
 android {
     namespace = "com.victordev.example.login"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.victordev.example.login"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
@@ -37,6 +40,9 @@ android {
     buildFeatures {
         compose = true
     }
+    kotlinOptions {
+        jvmTarget = "11"
+    }
 }
 
 dependencies {
@@ -53,6 +59,16 @@ dependencies {
     implementation(libs.androidx.compose.material)
     implementation(libs.androidx.navigation.runtime.ktx)
 
+//Agregando Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.analytics)
+
+
+
+    //Agregando Navigation Compose
+    implementation(libs.androidx.navigation.compose)
 
 
     testImplementation(libs.junit)

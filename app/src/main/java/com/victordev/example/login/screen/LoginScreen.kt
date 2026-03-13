@@ -18,16 +18,15 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -148,15 +147,18 @@ fun LoginScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             //Permite habilitar el botón
-            if (email.length>0 && password.length>7) {
+            if (email.length > 0 && password.length > 7) {
                 isValido = true
 
-            }else {
+            } else {
                 isValido = false
             }
 
             Button(
-                onClick = { keyboardController?.hide() },
+                onClick = {
+                    keyboardController?.hide()
+                    throw RuntimeException("Test Crash")
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(55.dp),
@@ -189,7 +191,7 @@ fun LoginScreen(
                     color = registerColor,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.clickable { 
+                    modifier = Modifier.clickable {
                         showLoginForm.value = !showLoginForm.value
                     }
                 )

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "633168038629",
+    "project_id": "loginfirebase-b98f0",
+    "storage_bucket": "loginfirebase-b98f0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:633168038629:android:a5b4e5a157d78fa674620c",
+        "android_client_info": {
+          "package_name": "com.victordev.example.login"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSDDiOmuuN7z1oOZxM_8M2996ENb4zd64"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
